@@ -1,0 +1,92 @@
+{
+  "name": "meetpulse-ai",
+  "productName": "MeetPulse AI",
+  "version": "1.0.0",
+  "description": "MeetPulse AI - Trợ lý họp nhóm thông minh: ghi âm, chép lời tiếng Việt, tóm tắt, trích xuất công việc và cảnh báo làm việc riêng bằng AI.",
+  "private": true,
+  "license": "MIT",
+  "author": "MeetPulse AI",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "dist": "npm run build && electron-builder --win --x64",
+    "dist:dir": "npm run build && electron-builder --win --x64 --dir"
+  },
+  "build": {
+    "appId": "com.meetpulse.ai",
+    "productName": "MeetPulse AI",
+    "copyright": "Copyright © 2026 MeetPulse AI",
+    "directories": {
+      "output": "release/${version}",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/*.d.ts",
+      "!**/*.d.mts",
+      "!**/*.d.cts",
+      "!**/node_modules/@types/**",
+      "!**/node_modules/undici-types/**"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "asar": true,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MeetPulse AI",
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "vi_VN",
+        "en_US"
+      ],
+      "language": "1066",
+      "artifactName": "MeetPulse-AI-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "MeetPulse-AI-${version}-Portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "@google/genai": "^1.52.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.20",
+    "electron": "^37.10.3",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^0.577.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-plugin-electron": "0.29.0"
+  }
+}
